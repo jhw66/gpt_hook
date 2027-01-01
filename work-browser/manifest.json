@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Work 可见文字统计",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "连接本地监视器"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "observe.js"
+      ]
+    }
+  ]
+}

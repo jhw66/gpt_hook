@@ -1,0 +1,36 @@
+# Keep local monitor state, cached credentials and captured traffic private.
+/config/
+/data/
+/logs/
+/temp/
+/cache/
+/work-sync/
+/signing-local/
+.env
+.env.*
+*.key
+*.pem
+*.sqlite*
+*.db
+*.jsonl*
+*.log
+*.lnk
+
+# Local runtimes, packaging tools and generated artifacts.
+/.venv/
+/app/
+/dist/
+/build/
+.ruff_cache/
+**/bin/
+**/obj/
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.pdb
+*.zip
+.pytest_cache/
+.vs/
+.idea/
+.vscode/

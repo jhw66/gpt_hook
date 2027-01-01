@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Work 可见文字统计</title>
+<style>body{background:#202226;color:#eef2f7;font:16px/1.7 "Microsoft YaHei UI";margin:9vh auto;max-width:660px}button{background:#a8cdfd;border:none;padding:12px 22px;border-radius:8px;font:inherit}small{color:#bcc7d7}</style>
+<h2>Work 可见文字统计</h2>
+<p>先启动一次刻度，再选择解压目录中的 data\work-sync 文件夹，保持此页打开。仅统计同一浏览器内 chatgpt.com 已加载的可见消息。关闭本页即可停止。</p>
+<button id="pair">选择同步文件夹</button>
+<p id="status">尚未连接</p>
+<small>文件只含聊天和消息标识、观察时间、估算 token。历史消息缺少时间时显示未提供。网页观察耗时从看到新提问到最后一次看到回复变化。</small>
+<script src="tokenizer.js"></script><script src="sync.js"></script></html>
