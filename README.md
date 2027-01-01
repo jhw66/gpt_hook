@@ -4,6 +4,8 @@ Windows x64 桌面侧栏，用来查看 Codex 账户额度、本机任务用量�
 
 ## 运行 v1.0.0
 
+[下载 Windows x64 自解压版](https://github.com/jhw66/gpt_hook/releases/download/v1.0.0/CodexUsageMonitor-v1.0.0-windows-x64-portable.exe) · [下载 ZIP](https://github.com/jhw66/gpt_hook/releases/download/v1.0.0/CodexUsageMonitor-v1.0.0-windows-x64-portable.zip) · [校验文件和更新说明](https://github.com/jhw66/gpt_hook/releases/tag/v1.0.0)
+
 两种 Windows x64 便携包包含相同的程序和运行库，任选一种即可。
 
 | 下载文件 | 使用方法 |
@@ -29,6 +31,10 @@ Windows x64 桌面侧栏，用来查看 Codex 账户额度、本机任务用量�
 - 分享程序时只发送构建生成的便携 ZIP 或自解压 EXE。请勿分享运行目录、数据库、日志或 `config/instance.key`。
 
 [使用指南](docs/guide.md) · [代码结构和数据流](docs/architecture.md) · [更新与回退](docs/updates.md) · [版本说明](docs/release.md) · [第三方组件](docs/third-party.md)
+
+## 许可证
+
+刻度的原创代码采用 [MIT 许可证](https://github.com/jhw66/gpt_hook/blob/main/LICENSE)，允许商用、修改和再分发，需保留版权和许可声明。便携包内见 `licenses/LICENSE`。第三方依赖保留各自许可，其中系统托盘使用 LGPL-3.0-or-later 的 pystray，随包提供可替换的源码和许可文本。详见[第三方组件与替换说明](docs/third-party.md)。
 
 ## 从源码构建
 

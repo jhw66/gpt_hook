@@ -30,7 +30,13 @@ DOCUMENTS = (
     'docs/release.md',
     'docs/updates.md',
 )
+NOTICES = ('dotnet-diagnostics.txt', 'tcl.txt', 'zlib.txt', 'zstd.txt', 'tiktoken.txt')
 REQUIRED = (
+    'licenses/LICENSE',
+    *('licenses/' + name for name in NOTICES),
+    'app/_internal/pystray/__init__.py',
+    'app/_internal/pystray/_win32.py',
+    'app/_internal/ttkbootstrap/assets/icons/LICENSE',
     LAUNCHER,
     'app/CodexUsageMonitor.exe',
     'app/collector/CodexNetworkCollector.exe',
@@ -46,6 +52,10 @@ REQUIRED = (
 def add_notices(stage, nuget):
     dest = stage / 'licenses'
     dest.mkdir()
+    source = Path(__file__).resolve().parent
+    shutil.copyfile(source.parent / 'LICENSE', dest / 'LICENSE')
+    for notice in NOTICES:
+        shutil.copyfile(source / 'notices' / notice, dest / notice)
     python = Path(sys.base_prefix)
     shutil.copyfile(python / 'LICENSE.txt', dest / 'python.txt')
     for entry in (python / 'tcl').glob('*/license.terms'):
@@ -65,6 +75,16 @@ def add_notices(stage, nuget):
     packages = [key for key, value in deps['libraries'].items() if value['type'] != 'project']
     (dest / 'dotnet').mkdir()
     (dest / 'dotnet/packages.txt').write_text('\n'.join(sorted(packages)) + '\n', encoding='utf8')
+    # Copy package-specific attribution alongside the runtime's own notices.
+    for package in packages:
+        if package.lower().startswith('runtimepack.'):
+            continue
+        for filename in ('LICENSE.TXT', 'THIRD-PARTY-NOTICES.TXT'):
+            notice = nuget / package.lower() / filename
+            if notice.is_file():
+                target = dest / 'dotnet' / package.replace('/', '-')
+                target.mkdir(exist_ok=True)
+                shutil.copyfile(notice, target / filename)
     runtime = next(
         k.split('/')[1]
         for k in packages
@@ -116,6 +136,17 @@ def verify(path, prefix=PREFIX):
                 )
             ):
                 raise ValueError(f'Unexpected release file: {name}')
+        license_file = Path(__file__).resolve().parents[1] / 'LICENSE'
+        if bundle.read(prefix + 'licenses/LICENSE') != license_file.read_bytes():
+            raise ValueError('Missing or stale project license')
+        for notice in ('COPYING', 'COPYING.LGPL'):
+            if not any(
+                name.startswith(prefix + 'licenses/pystray-')
+                and name.endswith('/' + notice)
+                and bundle.getinfo(name).file_size
+                for name in files
+            ):
+                raise ValueError('Missing pystray license: ' + notice)
         if bundle.testzip() is not None:
             raise ValueError('Corrupt release archive')
 

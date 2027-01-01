@@ -26,6 +26,10 @@ $expected = (Get-Content -LiteralPath "$file.sha256" -Raw).Split(' ')[0]
 
 结果为 `True` 表示下载文件与校验文件匹配。程序会校验更新清单和安装清单的数字签名。EXE 未使用 Windows Authenticode 代码签名。
 
+## 许可证与源码
+
+[项目原创代码](https://github.com/jhw66/gpt_hook/tree/v1.0.0)使用 [MIT 许可证](https://github.com/jhw66/gpt_hook/blob/v1.0.0/LICENSE)。系统托盘依赖 pystray，按 LGPL-3.0-or-later 提供。安装目录的 `licenses` 包含许可原文，`docs/third-party.md` 说明如何替换组件。第三方代码和运行库继续适用各自条款。
+
 ## 使用限制
 
 - 账户同步使用本机登录状态和在线接口，对话排行请求包含聊天标识、创建时间及子代理标识。客户端版本、登录方式和接口权限会影响可用数据。Work 估算不代表真实账单。

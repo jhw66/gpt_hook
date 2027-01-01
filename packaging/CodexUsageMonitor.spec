@@ -43,6 +43,8 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[str(Path(SPECPATH) / 'update' / 'startup.py')],
     excludes=[],
+    # Keep the LGPL tray library replaceable in the extracted app.
+    module_collection_mode={'pystray': 'py'},
     noarchive=False,
     optimize=0,
 )
